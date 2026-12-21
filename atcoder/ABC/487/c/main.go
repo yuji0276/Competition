@@ -1,27 +1,29 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
-	var n int
-	fmt.Scan(&n)
+	in := bufio.NewReader(os.Stdin)
+	out := bufio.NewWriter(os.Stdout)
+	defer out.Flush()
 
-	grid := make([][]int, n)
+	var n int
+	fmt.Fscan(in, &n)
+
+	melonpan := make([][]int, n)
 	for i := range n {
-		grid[i] = make([]int, n)
+		melonpan[i] = make([]int, n)
 	}
+
 	for i := range n {
 		for j := range n {
 			var a int
-			fmt.Scan(&a)
-			grid[i][j] = a
-		}
-	}
-
-	count := 0
-	for i := range n {
-		for j := range n {
-			target := grid[0][0]
+			fmt.Fscan(in, &a)
+			melonpan[i][j] = a
 		}
 	}
 }

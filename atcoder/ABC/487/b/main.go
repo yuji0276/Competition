@@ -13,7 +13,7 @@ func main() {
 	for a > 0.01 {
 		satistied += a
 		a /= 2
-		if satistied > b {
+		if satistied >= b {
 			break
 		}
 		i++
