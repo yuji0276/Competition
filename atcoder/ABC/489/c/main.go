@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
+	"sort"
 )
 
 func main() {
@@ -31,13 +33,13 @@ func main() {
 		queriesEnd[i] = e
 	}
 
+	slices.Sort(reserveStart)
+	slices.Sort(reserveEnd)
+
 	for i := range q {
 		count := 0
-		for j := range n {
-			if (queriesStart[i] >= reserveEnd[j]) || (queriesEnd[i] <= reserveStart[j]) {
-				count++
-			}
-		}
+		count += sort.SearchInts(reserveEnd, queriesStart[i]+1)
+		count += n - sort.SearchInts(reserveStart, queriesEnd[i])
 		fmt.Fprintln(writer, count)
 	}
 }
