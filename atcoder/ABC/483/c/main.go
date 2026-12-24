@@ -1,37 +1,58 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
 func main() {
+	in := bufio.NewReader(os.Stdin)
+	out := bufio.NewWriter(os.Stdout)
+	defer out.Flush()
 	var n, m int
-	fmt.Scan(&n, &m)
-	primes := make([]int, m)
-	secondaries := make([]int, m)
+	fmt.Fscan(in, &n, &m)
 
-	for i := range m {
+	first := make([]int, n)
+	secondChoices := make([][]int, n)
+	for range m {
 		var a, b int
-		fmt.Scan(&a, &b)
-		primes[i] = a
-		secondaries[i] = b
+		fmt.Fscan(in, &a, &b)
+		first[a-1]++
+		secondChoices[a-1] = append(secondChoices[a-1], b-1)
+	}
+
+	maxIdx := 0
+	for i := range n {
+		if first[maxIdx] < first[i] {
+			maxIdx = i
+		}
+	}
+
+	secondIdx := -1
+	for i := range n {
+		if i == maxIdx {
+			continue
+		}
+		if secondIdx == -1 || first[secondIdx] < first[i] {
+			secondIdx = i
+		}
 	}
 
 	for i := range n {
-		votes := make([]int, n)
-		for j := range m {
-			if primes[j] == i+1 {
-				votes[secondaries[j]]++
-			} else {
-				votes[primes[j]]++
+		best := maxIdx
+		if maxIdx == i {
+			best = secondIdx
+		}
+		for _, b := range secondChoices[i] {
+			first[b]++
+			if first[b] > first[best] || (first[b] == first[best] && b < best) {
+				best = b
 			}
 		}
-		fmt.Println("votes:", votes)
-		max := 0
-		for k := range len(votes) {
-			if max < votes[k] {
-				max = k
-			}
+		fmt.Fprintln(out, best+1)
+		for _, b := range secondChoices[i] {
+			first[b]--
 		}
-		fmt.Println(max)
 	}
-
 }
